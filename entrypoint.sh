@@ -12,7 +12,7 @@ fi
 exec python3 -m vllm.entrypoints.openai.api_server \
   --host "${HOST:-0.0.0.0}" \
   --port "${PORT:-8000}" \
-  --model "${MODEL_NAME:-Qwen/Qwen2.5-0.5B-Instruct}" \
+  --model "${MODEL_NAME:-Qwen/Qwen2.5-7B-Instruct}" \
   --dtype "${DTYPE:-auto}" \
   --max-model-len "${MAX_MODEL_LEN:-4096}" \
   --tensor-parallel-size "${TENSOR_PARALLEL_SIZE:-1}" \

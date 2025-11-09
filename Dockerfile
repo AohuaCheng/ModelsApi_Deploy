@@ -3,7 +3,7 @@ FROM vllm/vllm-openai:latest
 # Environment defaults (can be overridden by docker-compose or env file)
 ENV HOST=0.0.0.0 \
     PORT=8000 \
-    MODEL_NAME=Qwen/Qwen2.5-0.5B-Instruct \
+    MODEL_NAME=Qwen/Qwen2.5-7B-Instruct \
     DTYPE=auto \
     DEVICE=cpu \
     MAX_MODEL_LEN=4096 \
