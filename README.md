@@ -1,136 +1,48 @@
-## Models API Deploy (vLLM)
+# Models API Deploy (vLLM)
 
-This folder provides a ready-to-run setup to deploy a local OpenAI-compatible inference API powered by vLLM. It runs via simple shell scripts (no docker-compose required) and supports both GPU and CPU modes.
+使用 vLLM 部署本地 OpenAI 兼容的推理 API 服务。
 
-### Features
-- Single script to build and run the container
-- Defaults: Qwen 7B model, GPU memory utilization 0.85
-- Auto-detects and uses NVIDIA runtime for GPU support
-- Defaults to skip Docker image pulling (uses local image or loads from file)
-- Defaults to use Hugging Face mirror for faster model downloads
-- Works with bash or sh
-- Example Python client using the OpenAI SDK
+## 快速开始
 
-### Prerequisites
-- Docker
-- For GPU: NVIDIA Driver + `nvidia-container-toolkit`
-- Ensure your user can access Docker without sudo (optional):
-  - `sudo usermod -aG docker $USER && newgrp docker`
-
-### Configuration
-Defaults are provided via environment variables inside the image and scripts. You can also use a `.env` if desired.
-
-```
-MODEL_NAME=Qwen/Qwen2.5-7B-Instruct
-HOST=0.0.0.0
-PORT=8000
-DTYPE=auto
-DEVICE=gpu
-MAX_MODEL_LEN=2048
-TENSOR_PARALLEL_SIZE=1
-SERVE_MODEL_NAME=local-model
-GPU_MEMORY_UTILIZATION=0.85
-EXTRA_ARGS=
-HF_ENDPOINT=https://hf-mirror.com  # Hugging Face mirror (default)
+### Qwen2.5-7B-Instruct
+```bash
+bash scripts/Qwen2.5-7B-Instruct/build_container.sh
 ```
 
-**Default Behavior:**
-- Skips Docker image pulling (uses local image or loads from `vllm-base-image.tar` if available)
-- Uses Hugging Face mirror (`https://hf-mirror.com`) for faster model downloads
-- Auto-detects NVIDIA runtime for GPU support
-
-For GPU, change `DEVICE=gpu` and select a suitable model (e.g. `Qwen/Qwen2.5-7B-Instruct` or larger).
-
-### Start (defaults: GPU 0, Qwen 7B, 0.85 mem util)
-Run with bash or sh:
-```
-sh scripts/build_container.sh
-# or
-bash scripts/build_container.sh
-```
-API will be available at `http://localhost:8000/v1`.
-
-**Default behavior:**
-- Uses local Docker image (skips pulling from network)
-- Uses Hugging Face mirror for model downloads
-- Auto-detects GPU runtime
-
-### Useful variants
-
-**Select specific GPUs, CPU mode, or different model:**
-```
-bash scripts/build_container.sh --gpus 0,1
-bash scripts/build_container.sh --cpu
-bash scripts/build_container.sh --model Qwen/Qwen2.5-0.5B-Instruct
+### Qwen3-30B-A3B-Instruct
+```bash
+bash scripts/Qwen3-30B-A3B-Instruct/build_container.sh
 ```
 
-**Pull Docker image from network (if local image not available):**
-```
-bash scripts/build_container.sh --pull
-```
+## 脚本位置
 
-**Use official Hugging Face (disable mirror):**
-```
-bash scripts/build_container.sh --hf-endpoint ''
-```
+- **Qwen2.5-7B-Instruct**: `scripts/Qwen2.5-7B-Instruct/build_container.sh`
+- **Qwen3-30B-A3B-Instruct**: `scripts/Qwen3-30B-A3B-Instruct/build_container.sh`
+- **停止容器**: 各模型目录下的 `stop_container.sh`
+- **修复 HF 缓存**: `scripts/fix_hf_cache.py`
+- **客户端示例**: `client_example.py`
 
-**Use custom Hugging Face endpoint:**
-```
-bash scripts/build_container.sh --hf-endpoint https://your-mirror.com
-```
+## 配置选项
 
-**Reduce VRAM usage:**
-```
-bash scripts/build_container.sh --extra "--gpu-memory-utilization 0.3 --max-model-len 1024"
-```
+各脚本支持的命令行参数请查看对应脚本的 `--help` 或源码。
 
-**All available options:**
-```
---gpus <ids>          GPU IDs (default: 0)
---model <name>        Model name (default: Qwen/Qwen2.5-7B-Instruct)
---port <port>         Port number (default: 8000)
---extra '<args>'      Extra vLLM arguments
---pull                Pull base image from network (default: skip)
---skip-pull           Skip pulling base image (default behavior)
---hf-endpoint <url>   Hugging Face endpoint (default: https://hf-mirror.com)
-```
+常用参数：
+- `--gpus <ids>`: 指定 GPU ID（如 `0,1,2,3`）
+- `--model <name>`: 模型名称
+- `--port <port>`: 服务端口（默认 8000）
+- `--extra '<args>'`: 额外的 vLLM 参数
+- `--hf-endpoint <url>`: Hugging Face 端点（默认使用镜像）
 
-### Stop
-Stop the running container (works with bash or sh):
-```
-sh scripts/stop.sh
-```
+## 验证服务
 
-### Verify with curl
-```
-curl -X GET http://localhost:8000/health
-curl -X GET http://localhost:8000/v1/models
+```bash
+curl http://localhost:8000/v1/models
 curl -X POST http://localhost:8000/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{
-    "model": "local-model",
-    "messages": [{"role": "user", "content": "Hello!"}],
-    "max_tokens": 64
-  }'
+  -d '{"model": "local-model", "messages": [{"role": "user", "content": "Hello!"}]}'
 ```
 
-### Test with Python client
-Create a venv, install `openai`, and run the example:
-```
-python3 -m venv .venv && source .venv/bin/activate
-pip install --upgrade pip openai
-python client_example.py
-```
+## 依赖
 
-You should see a model response printed. The client connects to `http://localhost:8000/v1` and uses `api_key="dummy"`.
-
-### Notes
-- **Image Management**: By default, the script skips pulling Docker images. If you need to update the base image, use `--pull` flag or manually pull: `docker pull vllm/vllm-openai:latest`
-- **Model Downloads**: Defaults to using Hugging Face mirror (`https://hf-mirror.com`) for faster downloads. Use `--hf-endpoint ''` to use official source.
-- **GPU Support**: Automatically detects and uses NVIDIA runtime. GPU access is configured via `--gpus` flag and `DEVICE=gpu` environment variable.
-- **CPU Mode**: Best for tiny models and functional testing. For real workloads, use GPU.
-- **OpenAI Compatibility**: The service is OpenAI-compatible; point SDKs at `http://localhost:8000/v1`.
-- **Cache Persistence**: HF cache is persisted across runs via mounted volume at `~/.cache/huggingface`.
-
-# ModelsApi_Deploy
-Deploy local model api containers 
+- Docker
+- GPU 模式需要：NVIDIA Driver + `nvidia-container-toolkit`
