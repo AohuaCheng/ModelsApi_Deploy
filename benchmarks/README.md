@@ -4,7 +4,7 @@
 
 ## 快速开始
 
-### 完整性能测试（推荐）
+### 性能测试
 
 ```bash
 cd /data2/cah/ModelsApi_Deploy/benchmarks
@@ -16,27 +16,6 @@ python3 token_throughput.py \
   --concurrency 15 \
   --output-length 512 \
   --output benchmark_full_test.json
-```
-
-### 快速测试
-
-```bash
-python3 token_throughput.py \
-  --test-type both \
-  --num-runs 5 \
-  --num-requests 10 \
-  --concurrency 5 \
-  --output-length 256
-```
-
-## 对比不同 MAX_MODEL_LEN
-
-```bash
-# 测试 MAX_MODEL_LEN=4096
-python3 token_throughput.py --output benchmark_4096.json
-
-# 测试 MAX_MODEL_LEN=8192（修改配置后重启容器）
-python3 token_throughput.py --output benchmark_8192.json
 ```
 
 ## 主要参数
@@ -74,7 +53,6 @@ python3 token_throughput.py --output benchmark_8192.json
 
 
 **结论**：
-- **Qwen3-30B**: MAX_MODEL_LEN=4096 性能更优（+2.6% 单请求，+4.4% 并发）
-- **Llama-3.3-70B-AWQ**: MAX_MODEL_LEN=2048 略优但差异 <1%，建议使用 1024 更安全
-- **AWQ-Marlin 优化效果**：相比标准 AWQ，单请求 +224%，并发 +86%，功耗 -39%
-- **模型对比**：Llama-3.3-70B 参数量是 Qwen3-30B 的 2.3 倍，吞吐量约为 58%（单请求）和 39%（并发）
+- **Qwen3-30B**: 使用MAX_MODEL_LEN=4096 性能更优（+2.6% 单请求，+4.4% 并发）
+- **Llama-3.3-70B-AWQ**: 使用MAX_MODEL_LEN=2048 略优但差异 <1%
+- **AWQ-Marlin 优化效果**：对Llama3.3的吞吐优化，相比标准 AWQ，单请求 +224%，并发 +86%，功耗 -39%
