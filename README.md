@@ -14,10 +14,20 @@ bash scripts/Qwen2.5-7B-Instruct/build_container.sh
 bash scripts/Qwen3-30B-A3B-Instruct/build_container.sh
 ```
 
+### Llama-3.3-70B-Instruct-AWQ
+```bash
+# 需要提供 Hugging Face token（Llama 是 gated model）
+bash scripts/Llama-3.3-70B-Instruct-AWQ/build_container.sh --hf-token <YOUR_HF_TOKEN>
+# 或设置环境变量
+export HF_TOKEN=<YOUR_HF_TOKEN>
+bash scripts/Llama-3.3-70B-Instruct-AWQ/build_container.sh
+```
+
 ## 脚本位置
 
 - **Qwen2.5-7B-Instruct**: `scripts/Qwen2.5-7B-Instruct/build_container.sh`
 - **Qwen3-30B-A3B-Instruct**: `scripts/Qwen3-30B-A3B-Instruct/build_container.sh`
+- **Llama-3.3-70B-Instruct-AWQ**: `scripts/Llama-3.3-70B-Instruct-AWQ/build_container.sh`
 - **停止容器**: 各模型目录下的 `stop_container.sh`
 - **修复 HF 缓存**: `scripts/fix_hf_cache.py`
 - **客户端示例**: `client_example.py`
@@ -32,6 +42,7 @@ bash scripts/Qwen3-30B-A3B-Instruct/build_container.sh
 - `--port <port>`: 服务端口（默认 8000）
 - `--extra '<args>'`: 额外的 vLLM 参数
 - `--hf-endpoint <url>`: Hugging Face 端点（默认使用镜像）
+- `--hf-token <token>`: Hugging Face token（Llama 等 gated 模型必需）
 
 ## 验证服务
 
