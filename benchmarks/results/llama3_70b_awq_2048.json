@@ -1,0 +1,36 @@
+[
+  {
+    "model_name": "kosbu/Llama-3.3-70B-Instruct-AWQ",
+    "max_model_len": null,
+    "test_type": "single",
+    "num_requests": 10,
+    "concurrency": 1,
+    "avg_input_tokens": 72.0,
+    "avg_output_tokens": 512.0,
+    "avg_latency": 43.131628727912904,
+    "avg_tokens_per_second": 11.870662804598311,
+    "total_tokens_per_second": 11.870639136533605,
+    "p50_latency": 43.12743330001831,
+    "p95_latency": 43.2787184715271,
+    "p99_latency": 43.2787184715271,
+    "success_rate": 1.0,
+    "timestamp": "2026-01-27T13:30:25.112202"
+  },
+  {
+    "model_name": "kosbu/Llama-3.3-70B-Instruct-AWQ",
+    "max_model_len": null,
+    "test_type": "concurrent",
+    "num_requests": 30,
+    "concurrency": 15,
+    "avg_input_tokens": 72.0,
+    "avg_output_tokens": 512.0,
+    "avg_latency": 3.823046056429545,
+    "avg_tokens_per_second": 8.93091789273256,
+    "total_tokens_per_second": 133.92462252421092,
+    "p50_latency": 57.278547286987305,
+    "p95_latency": 57.41238784790039,
+    "p99_latency": 57.41338872909546,
+    "success_rate": 1.0,
+    "timestamp": "2026-01-27T13:32:19.803817"
+  }
+]

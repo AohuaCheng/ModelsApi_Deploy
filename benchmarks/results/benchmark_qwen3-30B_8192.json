@@ -1,0 +1,36 @@
+[
+  {
+    "model_name": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "max_model_len": null,
+    "test_type": "single",
+    "num_requests": 10,
+    "concurrency": 1,
+    "avg_input_tokens": 23.0,
+    "avg_output_tokens": 512.0,
+    "avg_latency": 6.038099765777588,
+    "avg_tokens_per_second": 84.79552158700236,
+    "total_tokens_per_second": 84.7948890977068,
+    "p50_latency": 6.0391929149627686,
+    "p95_latency": 6.065245866775513,
+    "p99_latency": 6.065245866775513,
+    "success_rate": 1.0,
+    "timestamp": "2026-01-24T11:18:05.757868"
+  },
+  {
+    "model_name": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "max_model_len": null,
+    "test_type": "concurrent",
+    "num_requests": 30,
+    "concurrency": 15,
+    "avg_input_tokens": 33.0,
+    "avg_output_tokens": 512.0,
+    "avg_latency": 0.7159496466318767,
+    "avg_tokens_per_second": 47.819689131861715,
+    "total_tokens_per_second": 715.1340913549715,
+    "p50_latency": 11.034121990203857,
+    "p95_latency": 11.075483798980713,
+    "p99_latency": 11.081388473510742,
+    "success_rate": 1.0,
+    "timestamp": "2026-01-24T11:18:27.236768"
+  }
+]
