@@ -1,7 +1,9 @@
 #!/bin/sh
 set -e
 
-cd "$(dirname "$0")/.."
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+cd "${PROJECT_ROOT}"
 
 GPU_IDS=${GPU_IDS:-0}
 MODEL_NAME=${MODEL_NAME:-Qwen/Qwen2.5-7B-Instruct}
@@ -16,7 +18,7 @@ USE_RUNTIME_NVIDIA=${USE_RUNTIME_NVIDIA:-0}  # Use NVIDIA runtime if available (
 HF_ENDPOINT=${HF_ENDPOINT:-https://hf-mirror.com}  # Hugging Face endpoint (default: use mirror)
 
 usage() {
-  echo "Usage: bash scripts/build_container.sh [options]"
+  echo "Usage: bash scripts/Qwen2.5-7B-Instruct/build_container.sh [options]"
   echo "Options:"
   echo "  --gpus <ids>     GPU IDs (default: 0)"
   echo "  --model <name>   Model name (default: Qwen/Qwen2.5-7B-Instruct)"
@@ -28,10 +30,10 @@ usage() {
   echo "  -h, --help       Show this help"
   echo ""
   echo "Examples:"
-  echo "  bash scripts/build_container.sh                    # Use local image + HF mirror (default)"
-  echo "  bash scripts/build_container.sh --pull             # Pull image from network"
-  echo "  bash scripts/build_container.sh --hf-endpoint ''   # Disable HF mirror (use official)"
-  echo "  bash scripts/build_container.sh --gpus 0 --model Qwen/Qwen2.5-7B-Instruct"
+  echo "  bash scripts/Qwen2.5-7B-Instruct/build_container.sh                    # Use local image + HF mirror (default)"
+  echo "  bash scripts/Qwen2.5-7B-Instruct/build_container.sh --pull             # Pull image from network"
+  echo "  bash scripts/Qwen2.5-7B-Instruct/build_container.sh --hf-endpoint ''   # Disable HF mirror (use official)"
+  echo "  bash scripts/Qwen2.5-7B-Instruct/build_container.sh --gpus 0 --model Qwen/Qwen2.5-7B-Instruct"
 }
 
 while [ $# -gt 0 ]; do
@@ -116,6 +118,12 @@ if [ "$DOCKERFILE" = "Dockerfile" ] && ! image_exists "${BASE_IMAGE}"; then
         echo "[!] ERROR: Base image ${BASE_IMAGE} not found and no local fallback available"
         exit 1
     fi
+fi
+
+if [ ! -f "${DOCKERFILE}" ]; then
+    echo "[!] ERROR: ${DOCKERFILE} not found in ${PROJECT_ROOT}"
+    echo "[!] Current directory: $(pwd)"
+    exit 1
 fi
 
 # Build image
