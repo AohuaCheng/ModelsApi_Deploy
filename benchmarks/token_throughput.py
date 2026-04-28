@@ -63,9 +63,11 @@ class VLLMBenchmark:
         api_url: str = "http://localhost:8000/v1/chat/completions",
         model_name: Optional[str] = None,
         api_key: Optional[str] = None,
+        temperature: float = 0.0,
     ):
         self.api_url = api_url
         self.api_key = api_key
+        self.temperature = temperature
         self.headers = {
             "Content-Type": "application/json",
         }
@@ -100,7 +102,6 @@ class VLLMBenchmark:
         self,
         messages: List[Dict[str, str]],
         max_tokens: int = 512,
-        temperature: float = 0.0,
         request_id: int = 0,
     ) -> BenchmarkResult:
         """发送单个请求并记录性能指标"""
@@ -111,8 +112,10 @@ class VLLMBenchmark:
                 "model": self.model_name,
                 "messages": messages,
                 "max_tokens": max_tokens,
-                "temperature": temperature,
+                "temperature": self.temperature,
                 "stream": False,
+                # 对 Qwen3 系列，吞吐基准默认关闭 thinking，避免额外推理链影响统计一致性
+                "chat_template_kwargs": {"enable_thinking": False},
             }
             
             response = requests.post(
@@ -317,6 +320,12 @@ def main():
         help="Model name (default: auto-detect from API)",
     )
     parser.add_argument(
+        "--temperature",
+        type=float,
+        default=0.0,
+        help="Sampling temperature (default: 0.0).",
+    )
+    parser.add_argument(
         "--test-type",
         type=str,
         choices=["single", "concurrent", "both"],
@@ -365,6 +374,7 @@ def main():
     benchmark = VLLMBenchmark(
         api_url=args.api_url,
         model_name=args.model,
+        temperature=args.temperature,
     )
     
     results = []

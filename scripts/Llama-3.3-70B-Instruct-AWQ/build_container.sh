@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 GPU_IDS=${GPU_IDS:-0,1,2,3,4,5,6,7}  # 默认用八张卡跑 70B 模型，可通过 --gpus 覆盖
 MODEL_NAME=${MODEL_NAME:-kosbu/Llama-3.3-70B-Instruct-AWQ}  # AWQ量化版本
 PORT=${PORT:-8000}
-MAX_MODEL_LEN=${MAX_MODEL_LEN:-2048}
+MAX_MODEL_LEN=${MAX_MODEL_LEN:-8192}
 SERVE_MODEL_NAME=${SERVE_MODEL_NAME:-local-llama3-70b-awq}
 # 默认多卡 + AWQ量化 + 优化性能配置
 # AWQ量化可将模型权重从17.5GB降至8-9GB/卡，适合RTX 3090
